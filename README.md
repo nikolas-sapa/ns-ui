@@ -166,7 +166,8 @@ signature + real source), `list_categories`, `install_command`, and
 `get_conventions` (the token/theming contract). `npx -y @nikolas.sapa/ns-ui-mcp`,
 stdio transport, per-client config at
 **[design.helpmarq.com/connect](https://design.helpmarq.com/connect)** or
-[`mcp/README.md`](mcp/README.md).
+[`mcp/README.md`](mcp/README.md). Listed on
+[![glama](https://glama.ai/mcp/servers/nikolas-sapa/ns-ui/badges/score.svg)](https://glama.ai/mcp/servers/nikolas-sapa/ns-ui).
 
 There's also a thin CLI, **[`cli/`](cli/)** (`@nikolas.sapa/ns-ui`): `npx
 @nikolas.sapa/ns-ui add <name>` installs a component, `search`/`list`/`info`/

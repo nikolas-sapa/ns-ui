@@ -1,5 +1,9 @@
 # @nikolas.sapa/ns-ui-mcp
 
+<a href="https://glama.ai/mcp/servers/nikolas-sapa/ns-ui">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/nikolas-sapa/ns-ui/badge" alt="ns-ui MCP server" />
+</a>
+
 MCP server for the [ns-ui](https://design.helpmarq.com) component registry. Gives an
 agent the whole catalog — search, prop signatures, real source, install commands, and
 the design-token conventions the components are built against — as tools, so it stays
