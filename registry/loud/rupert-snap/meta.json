@@ -12,6 +12,7 @@
     "photoelastic",
     "shatter"
   ],
+  "useWhen": "Use rupert-snap for an append-only audit log whose tamper evidence is the point, where editing one entry re-derives every later hash and the chain of drops shatters tailward from the break; pick crossfoot-gap instead for an editable invoice grid whose correctness is arithmetic, crossfooted row and column totals rather than integrity proofs.",
   "autoplay": {
     "mode": "press",
     "target": "[data-rupert-phase=\"tampered\"] [data-rupert-verify], [data-rupert-tamper]",

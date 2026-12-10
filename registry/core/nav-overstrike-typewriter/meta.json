@@ -4,6 +4,7 @@
   "description": "A real site nav with a typed ruled line beneath its links, shaded by striking two or three characters into the same cell (real typewriter overstrike compositing, not this registry's usual single-glyph density ramp), with the current page reading as the deepest stack.",
   "collection": "core",
   "tags": ["nav", "typewriter", "overstrike", "mono", "canvas", "monochrome", "accessibility"],
+  "useWhen": "Use nav-overstrike-typewriter when the link set is small enough to live in one row and the interest is the ruled strip beneath it, shaded by real typewriter overstrike with the current page struck deepest; pick nav-site-condense instead when the nav must carry real site furniture such as scroll condensing, a menu trigger at every width and a mobile sheet.",
   "autoplay": {
     "mode": "none"
   },
