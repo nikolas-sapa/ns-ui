@@ -14,6 +14,7 @@
     "restore",
     "accessibility"
   ],
+  "useWhen": "Use vellum-scrape when the reader needs to scrub revision depth inside the document itself and restore one overwritten passage exactly where it lived; pick growth-ring instead when the job is comparing whole saves as a chronological chart of change size, authorship handoffs and restore cost rather than reading inline overwritten text.",
   "autoplay": {
     "mode": "drag",
     "target": "[data-vellum-rail]",

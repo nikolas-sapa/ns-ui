@@ -15,6 +15,7 @@
     "aria-live",
     "accessibility"
   ],
+  "useWhen": "Use rapid-wire for the submit-and-settle moment of a payment, where the amount travels out, the async response is pending, and the receipt, change or refund returns as the result; pick card-number-emboss instead for the earlier card-entry step, where typed digits and brand recognition are the interaction rather than submission.",
   "autoplay": {
     "mode": "press",
     "target": "button[data-rw-submit]",
