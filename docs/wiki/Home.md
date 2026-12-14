@@ -51,7 +51,7 @@ See [Architecture](Architecture).
 - [Architecture](Architecture) — what is generated, from what, and why generated files are never hand-edited.
 - [Quality gates](Quality-gates) — the five gate scripts and how to run them.
 - [Authoring a component](Authoring-a-component) — the shape of a component folder, and what the canonical docs cover.
-- [Deployment](Deployment) — how Vercel builds the site and the Convex deployment together.
+- [Deployment](Deployment) — how the site deploys to Cloudflare Workers, and what no longer deploys automatically.
 
 ## Canonical docs in the repo
 

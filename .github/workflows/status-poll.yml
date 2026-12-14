@@ -14,8 +14,13 @@
 # truthful record of how much was measured on a given day is that row's
 # `sampleCount`, and a day with no samples stays absent.
 #
-# The once-a-day Vercel cron in vercel.json stays as the fallback: a day this
-# workflow skips entirely should not leave a hole in the strip.
+# There is no fallback sampler. The once-a-day Vercel cron in vercel.json died
+# with the migration to Cloudflare Workers (2026-12-14) — the OpenNext worker is
+# fetch-only and the Vercel account has serving disabled — so this workflow is
+# the ONLY thing recording samples. Verified working against the Cloudflare
+# deployment on 2026-12-14; the failures in the days before that were the domain
+# answering 402 DEPLOYMENT_DISABLED from the paused Vercel account, not a bug
+# here.
 name: status poll
 
 on:
@@ -46,9 +51,9 @@ jobs:
         env:
           # The route's own guard (`Authorization: Bearer <CRON_SECRET>`).
           # Repository secret name only — never the value, in this file or any
-          # other. It must match `CRON_SECRET` on the Vercel deployment being
-          # polled, and the deployment needs `STATUS_SNAPSHOT_SECRET` set too,
-          # or the route refuses to write and says which one is missing.
+          # other. It must match `CRON_SECRET` in the Cloudflare Worker secrets
+          # of `ns-ui-registry`, and the Worker needs `STATUS_SNAPSHOT_SECRET`
+          # set too, or the route refuses to write and says which one is missing.
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
           # Optional repository variable, for polling a different deployment
           # (a preview, say). Defaults to production below.
