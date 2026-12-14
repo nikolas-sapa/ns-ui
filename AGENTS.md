@@ -41,9 +41,9 @@ Never hand-edit `registry.json`, anything under `public/r/`, or `public/llms*.tx
 silently overwritten on the next build. If something in the generated output is wrong, fix
 `meta.json` (or the component source, for prop signatures) and rebuild.
 
-`public/r/` is gitignored — it's regenerated at build time (locally and on Vercel). `public/llms.txt`
+`public/r/` is gitignored — it's regenerated at build time. `public/llms.txt`
 and `public/llms-full.txt` ARE gitignored too (see `.gitignore`) and get regenerated on every build,
-locally and on Vercel, so there is nothing to keep in sync by hand.
+so there is nothing to keep in sync by hand.
 
 ## Autoplay — how a card demonstrates itself
 
@@ -161,26 +161,61 @@ screenshot has actually been looked at — that's the state the owner judges fir
 npm run test:source-invariants   # static; no server, no browser. Runs in CI (verify can't).
 ```
 
-Convex deploys **with** the site. `vercel.json` sets `"buildCommand": "npx convex deploy --cmd 'npm
-run build'"`, so a Vercel build deploys the functions under `convex/` and then builds the frontend
-against them — one atomic step, authenticated by `CONVEX_DEPLOY_KEY` on the Vercel project. Do not
-add a manual `npx convex deploy` to any release checklist; the build does it. `CONVEX_DEPLOY_KEY` is
-set on **Production only** as of `0ca4b881` — Preview still needs it set, and until it is, preview
-builds fail at the Convex step rather than drifting silently.
+## Deployment — Cloudflare Workers, manual, no CI/CD
 
-`npm run build` on its own is still only `registry:build && next build` and does **not** touch
-Convex. That matters locally and for any pipeline that calls `npm run build` directly rather than
-going through `vercel.json` — there, the functions on the deployment are whatever was last pushed.
+Production is **not Vercel anymore**. The site runs on Cloudflare Workers via OpenNext
+(`@opennextjs/cloudflare`, config in `open-next.config.ts` + `wrangler.jsonc`), worker name
+`ns-ui-registry`, with `design.helpmarq.com` attached as a Cloudflare-managed custom domain —
+there is deliberately no hand-created DNS record for it, do not add one. The Vercel account is
+over Hobby usage limits with serving disabled (`402 DEPLOYMENT_DISABLED`); `vercel.json` is still
+in the repo but drives nothing.
+
+**Pushing to main deploys nothing.** There is no CI/CD. Production deploys are manual:
+
+```bash
+npm ci
+npm run cf:deploy    # opennextjs-cloudflare build + deploy -- --keep-vars
+```
+
+- `--keep-vars` is load-bearing. Without it wrangler resets the Worker's variables to what
+  `wrangler.jsonc` declares, which is nothing, and every secret is wiped. Never drop it.
+- The build needs `.env.local` present with at least `NEXT_PUBLIC_CONVEX_URL` and
+  `NEXT_PUBLIC_REGISTRY_ORIGIN`: `NEXT_PUBLIC_*` values are compiled into the bundle at build
+  time, so changing one requires a rebuild, not just a secret update.
+- Runtime secrets (`AUTH_GITHUB_*`, `SUBMIT_TOKEN_BINDING_SECRET`, `EMAILOCTOPUS_*`,
+  `CRON_SECRET`, `STATUS_SNAPSHOT_SECRET`, `GITHUB_REPO_*`, `OWNER_EMAILS`, …) live in Cloudflare
+  Worker secrets, managed with `npx wrangler secret put <NAME>` / `npx wrangler secret list`.
+  Secrets apply to new invocations immediately, no redeploy needed.
+- After deploying, verify live before claiming done — green CLI output ≠ deployed. `/api/health`
+  must return `{"ok":true}`; `/registry.json` and `/v1/r/<name>.json` must be 200. Check at least
+  one Worker-invoked HTML route too, not only the static aliases.
+- `scripts/build-static-api-aliases.ts` materializes the registry JSON (`registry.json`,
+  `v1/registry.json`, `v1/r/*.json`, `v1/llms.txt`, `nav-tree.json`) into `public/` so those
+  high-traffic reads serve as free static assets instead of Worker invocations. Workers Free is
+  100k invocations/day while static assets are unlimited — do not remove the alias step or route
+  those reads back through the Worker.
+
+**Convex no longer deploys with the frontend.** The atomicity used to come from `vercel.json`'s
+`buildCommand` (`npx convex deploy --cmd 'npm run build'`); that mechanism is dead with Vercel.
+`npm run cf:deploy` does **not** touch Convex. If a change touches anything under `convex/`,
+deploy the functions yourself, **before** the frontend:
+
+```bash
+npx convex deploy     # the production deployment, needs Convex auth
+npm run cf:deploy
+```
+
+`npm run build` is only `registry:build && next build` and does not touch Convex either.
 `npx convex dev --once` is codegen against the DEV deployment, not a production deploy.
 
-`npm run test:convex-deployed` (`scripts/test-convex-deployed.ts`) remains the guard: it probes every
-`api.<module>.<fn>` the app calls against `NEXT_PUBLIC_CONVEX_URL` and fails naming the missing
-function. With the Vercel path closed, what it still catches is a build run outside `vercel.json`, a
-`convex deploy` that failed or half-finished, and a `NEXT_PUBLIC_CONVEX_URL` pointing at the wrong
-deployment. It skips loudly when that env var isn't set.
+`npm run test:convex-deployed` (`scripts/test-convex-deployed.ts`) is the guard that matters now:
+it probes every `api.<module>.<fn>` the app calls against `NEXT_PUBLIC_CONVEX_URL` and fails
+naming the missing function. Run it after any deploy that touched `convex/`. With no structural
+mechanism left, the probe plus the ordering above are the whole defense against the drift outage
+below. It skips loudly when the env var isn't set.
 
-**Why the build command is shaped that way** (history — do not re-open this): before `vercel.json`
-existed, nothing in the pipeline shipped `convex/*.ts`, and the repo/deployment drift caused an
+**Why the drift guard exists** (history — do not re-open this): before `vercel.json` existed,
+nothing in the pipeline shipped `convex/*.ts`, and the repo/deployment drift caused an
 outage three times. The last one, 2026-08-04, left production missing every function added after
 Phase A — `users.currentUserId`, all of `submissions`, all of `testimonials`,
 `profiles.publicProfile`, `profiles.publicAvatarSource`, `saves.setCollectionVisibility`. The pages
@@ -189,8 +224,9 @@ testimonial submission, moderation and `/u/<handle>` publishing were all dead. T
 named the cause: the OAuth callback returned a bare `{"error":"unauthenticated"}` because
 `fetchQuery(api.users.currentUserId, …)` threw on a function that did not exist and the catch mapped
 it to 401; status polls returned `"Server Error"` while the Convex dashboard logged `Could not find
-public function`. Both read as auth bugs. The build command closed the drift structurally; the gate
-above is what proves it stayed closed.
+public function`. Both read as auth bugs. Vercel's build command closed the drift structurally;
+that structural fix is gone with the Cloudflare migration, so discipline plus the probe are what
+replaced it.
 
 `scripts/test-source-invariants.ts` reads `app/**`, `lib/**` and `registry/**` and fails on the defect
 CLASSES `verify.ts` structurally cannot see — it drives `/preview/<component>`, so it never visits the
@@ -345,8 +381,8 @@ exist in **every** deploy target — Production *and* Preview:
 return `github_not_configured` rather than issuing an unbound token — `/submit` stops working, it
 does not silently weaken. That is deliberate; do not "fix" it by defaulting the secret.
 
-Setting these requires a **redeploy** to take effect: Vercel binds env vars into a deployment at
-build time, so changing one has no effect on the deployment already serving traffic.
-
-Preview variables in this project must be branch-scoped, and the CLI refuses to scope them to the
-production branch. Use the dashboard's "All Preview branches" option.
+On Cloudflare these are Worker secrets on `ns-ui-registry` (`npx wrangler secret put <NAME>`), and
+a secret applies to new invocations immediately — no redeploy needed. The exception is anything
+`NEXT_PUBLIC_*`, which is compiled into the bundle at build time and does need a rebuild. There is
+no separate per-branch preview environment; the workers.dev URL serves whatever version was last
+deployed.
