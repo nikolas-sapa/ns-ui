@@ -16,6 +16,12 @@
       "service": "ns-ui-registry"
     }
   ],
+  "routes": [
+    {
+      "pattern": "design.helpmarq.com",
+      "custom_domain": true
+    }
+  ],
   "observability": {
     "enabled": true
   }
