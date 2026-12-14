@@ -84,3 +84,13 @@ registry/*/*/screenshots/*-press.png
 registry/*/*/screenshots/*-unfocused.png
 registry/*/*/screenshots/*-open.png
 registry/*/*/screenshots/*-scroll.png
+
+# OpenNext Cloudflare build output
+.open-next/
+
+# Generated static API aliases
+/public/registry.json
+/public/v1/
+
+# Wrangler local state
+.wrangler/
