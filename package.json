@@ -28,7 +28,7 @@
     "dev": "next dev",
     "build": "npm run registry:build && next build",
     "start": "next start",
-    "registry:build": "node scripts/build-index.ts && node scripts/build-registry.ts && node scripts/build-llms.ts && node scripts/build-autoplay.ts && node scripts/build-contributors.ts && node scripts/build-posters.ts && node scripts/build-mcp-snapshot.ts && node scripts/build-mcp-conventions.ts && node scripts/build-readme.ts && node scripts/build-status.ts && node cli/scripts/build-cli-snapshot.mjs && node scripts/build-antislop.ts",
+    "registry:build": "node scripts/build-index.ts && node scripts/build-registry.ts && node scripts/build-llms.ts && node scripts/build-autoplay.ts && node scripts/build-contributors.ts && node scripts/build-posters.ts && node scripts/build-mcp-snapshot.ts && node scripts/build-mcp-conventions.ts && node scripts/build-readme.ts && node scripts/build-status.ts && node cli/scripts/build-cli-snapshot.mjs && node scripts/build-antislop.ts && node scripts/build-static-api-aliases.ts",
     "autoplay:build": "node scripts/build-autoplay.ts",
     "contributors:build": "node scripts/build-contributors.ts",
     "llms:build": "node scripts/build-llms.ts",
@@ -54,9 +54,15 @@
     "order:build": "node scripts/build-order.ts",
     "record": "node scripts/record.ts",
     "previews:build": "node scripts/build-previews.ts",
-    "test:star-prompt": "node scripts/test-star-prompt.ts"
+    "test:star-prompt": "node scripts/test-star-prompt.ts",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy -- --keep-vars",
+    "cf:upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload -- --keep-vars",
+    "cf:typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
+    "@auth/core": "0.41.3",
     "@convex-dev/auth": "0.0.94",
     "@react-three/fiber": "9.6.1",
     "@vercel/analytics": "2.0.1",
@@ -65,12 +71,13 @@
     "geist": "1.7.2",
     "lenis": "1.3.25",
     "motion": "12.42.2",
-    "next": "16.3.6",
+    "next": "16.4.6",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "three": "0.185.1"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.20",
     "@tailwindcss/postcss": "4.3.2",
     "@types/node": "26.1.1",
     "@types/react": "19.2.17",
@@ -79,7 +86,8 @@
     "playwright": "1.61.1",
     "shadcn": "4.13.0",
     "tailwindcss": "4.3.2",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "wrangler": "4.171.0"
   },
   "type": "module"
 }
