@@ -4,7 +4,7 @@
   "description": "A card-scale batch-processing status indicator modelled on cheesemaking curd cutting and syneresis: a solid mass is knife-cut into a grid of cubes that each shrink at their own jittered rate, releasing whey into the widening gaps, jostled by a periodic stir, then recombined into a fresh batch.",
   "collection": "core",
   "tags": ["card", "canvas", "batch", "queue", "processing", "chunking", "syneresis", "physics", "ambient", "status"],
-  "useWhen": "a batch-processing / queue-drain / data-chunking status indicator wants an honest 'the whole batch is independently, unevenly draining' identity instead of a uniform progress bar or a static grid of chips — the mechanism is a real curd-cutting-and-syneresis process (per-cube exponential shrink with jitter, a periodic stir beat, a cut-then-recombine batch cycle), so unevenness across the set is the signal, not decoration. Pick vacuum-filtration-cake-build instead when the point is one continuous, ever-thickening solid layer building from a single liquid-through-porous-cake process with no cutting or per-unit independence at all.",
+  "useWhen": "a card-scale batch-processing or queue-drain indicator where a grid of discrete units visibly shrinks at uneven, jittered rates before recombining into the next batch. Pick frazil-dam instead when the process is continuous particle accumulation against a rack that calves at a threshold rather than discrete cut units, or jacquard-card-chain when you want an ambient strip stepping through sequential punched-card states.",
   "autoplay": {
     "mode": "none"
   },

@@ -4,7 +4,7 @@
   "description": "A sourdough starter jar status indicator: the surface dome rises with a Poisson-nucleated bubble texture to a peak, then collapses as the bubble population thins in step with the falling height, fed and risen again on a repeating 12.6s cycle.",
   "collection": "core",
   "tags": ["status", "gauge", "svg", "fermentation", "cyclical", "ambient", "sourdough", "bubbles"],
-  "useWhen": "an ambient system-health/queue-depth style status gauge that should read as alive and cyclical rather than a static numeric readout, its rise-fall arc carrying the 'working, then settling' meaning instead of a percentage — pick soxhlet-siphon-cycle instead when the process is a sharp fill-then-instant-drain overflow event (a discrete siphon trigger) rather than a smooth asymmetric rise/collapse with a coupled surface-bubble texture, or centrifuge-rotor-band when the read should be a spin-up/hold/brake mechanical cycle rather than a biological/colloid one.",
+  "useWhen": "an ambient cyclical status gauge (queue depth, background compaction) whose rising dome and thinning bubble population convey 'working, then settling' without a numeric readout. Pick steam-trap-batch-flush instead for an inline glyph with a sharp fill-then-blowdown flush trigger, or glory-hole-cycle for a compact status chip that pulses heat on a fast 4s beat.",
   "autoplay": {
     "mode": "none"
   },

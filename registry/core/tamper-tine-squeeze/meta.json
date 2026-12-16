@@ -4,7 +4,7 @@
   "description": "An indeterminate 'still working' loader modeled on mechanised ballast tamping: a satellite plunges a paired tine either side of a rail sleeper, squeezes it shut to pack the ballast beneath, lifts, and steps to the next sleeper along an infinite treadmill row.",
   "collection": "core",
   "tags": ["loader", "progress", "indeterminate", "svg", "railway", "industrial", "physical-metaphor", "ambient"],
-  "useWhen": "an indeterminate 'still working' loading state for a long-running compaction/optimization task (database vacuum, asset bundling, cache rebuild) that currently gets a generic spinner or progress bar and would benefit from real mechanical texture instead — the loose-to-packed ballast read doubles as a legible 'making real progress' signal without claiming a percentage. Pick a plain determinate progress bar instead when the task's percent-complete is the only thing that matters and a physical metaphor would be a distraction; pick autoclave-cycle-gauge instead when the process is a single held state (temperature/pressure hold) rather than a discrete, steppable sequence of positions along a row.",
+  "useWhen": "an indeterminate or progress-driven card-scale loader for a long-running compaction or optimization job (database vacuum, asset bundling, cache rebuild) where loose-to-packed ballast should read as incremental work. Pick facer-stamp-flip instead when the job is a continuous stream of discrete items passing a gate with no determinate progress prop, or loader-braille when you need a compact inline dot bar rather than a card-scale mechanical scene.",
   "autoplay": {
     "mode": "none"
   },
