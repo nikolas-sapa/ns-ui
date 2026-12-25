@@ -66,14 +66,14 @@ export const identityJsonLd = {
         {
           "@type": "ContactPoint",
           contactType: "technical support",
-          email: "business.nikolas.sapalidis@gmail.com",
+          email: "nikolas@nikolassapalidis.tech",
           url: `${REGISTRY_ORIGIN}/about`,
           availableLanguage: ["English"],
         },
         {
           "@type": "ContactPoint",
           contactType: "security",
-          email: "business.nikolas.sapalidis@gmail.com",
+          email: "nikolas@nikolassapalidis.tech",
           url: "https://github.com/nikolas-sapa/ns-ui/security/advisories/new",
         },
       ],

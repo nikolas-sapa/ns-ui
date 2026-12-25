@@ -119,7 +119,7 @@ Report privately. Do not open a public issue for a vulnerability.
 
 - Preferred: GitHub's private reporting, via the Security tab on
   https://github.com/nikolas-sapa/ns-ui (Report a vulnerability).
-- Otherwise: business.nikolas.sapalidis@gmail.com.
+- Otherwise: nikolas@nikolassapalidis.tech.
 
 Include the component name (or route/endpoint), the version or commit you
 tested, and a minimal reproduction.

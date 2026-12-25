@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: { title, description },
 };
 
-const CONTACT_EMAIL = "business.nikolas.sapalidis@gmail.com";
+const CONTACT_EMAIL = "nikolas@nikolassapalidis.tech";
 const ISSUES = "https://github.com/nikolas-sapa/ns-ui/issues";
 
 const LINK =
