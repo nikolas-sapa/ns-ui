@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: { title, description },
 };
 
-const CONTACT_EMAIL = "nikolas.sapalidis@gmail.com";
+const CONTACT_EMAIL = "nikolas@nikolassapalidis.tech";
 
 const LINK =
   "underline underline-offset-2 transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ns-accent motion-reduce:transition-none";
