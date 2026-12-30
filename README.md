@@ -7,9 +7,13 @@
 [![Live registry](https://img.shields.io/badge/registry-design.helpmarq.com-0B0B0D?style=flat-square&labelColor=0B0B0D&color=0B0B0D)](https://design.helpmarq.com)
 [![CI](https://github.com/nikolas-sapa/ns-ui/actions/workflows/ci.yml/badge.svg?style=flat-square)](https://github.com/nikolas-sapa/ns-ui/actions/workflows/ci.yml)
 
-![Exa logo](https://exa.imgix.net/site/brand/exa-mark-email.png)
-
-Sponsored by **Exa**, the search engine for AI. [Try Exa Search →](https://exa.ai/?utm_source=github&utm_medium=readme&utm_campaign=oss_builder_grant&utm_content=oss_5bc8a5e8f68da2bd2a7a22d0b0a30ff9)
+<div align="center">
+  <a href="https://exa.ai/?utm_source=github&utm_medium=readme&utm_campaign=oss_builder_grant&utm_content=oss_5bc8a5e8f68da2bd2a7a22d0b0a30ff9">
+    <img src="https://exa.imgix.net/site/brand/exa-mark-email.png" alt="Exa" width="88" />
+  </a>
+  <p><strong>Sponsored by Exa</strong><br />The search engine for AI.</p>
+  <p><a href="https://exa.ai/?utm_source=github&utm_medium=readme&utm_campaign=oss_builder_grant&utm_content=oss_5bc8a5e8f68da2bd2a7a22d0b0a30ff9"><strong>Try Exa Search →</strong></a></p>
+</div>
 
 <!-- generated:count start -->542<!-- generated:count end --> React components you install by URL, no package to depend on. Every one is
 built around a single interaction and gated by a Playwright suite that refuses
